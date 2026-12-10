@@ -153,6 +153,124 @@
       <span data-i18n="suggestionDone">پیشنهاد با موفقیت ثبت شد.</span>
     </div>
 
+
+    <!-- Mirror check (powered by check.miravaorg.ir) + CLI download + command generator -->
+    <section id="cli-section" class="section cli-section">
+      <div class="section-title">
+        <span class="eyebrow" data-cli-i18n="cliEyebrow">نسخه پکیج‌ها</span>
+        <h2 data-cli-i18n="cliTitle">نسخه پکیج‌ها را در میرورها بررسی کنید</h2>
+        <p class="section-subtitle" data-cli-i18n="cliSub">
+          ببینید هر میرور چه نسخه‌ای از پکیج‌ها را ارائه می‌دهد — برای apt، npm، PyPI، Docker و بیشتر.
+        </p>
+      </div>
+
+      <!-- Command generator -->
+      <div class="cli-generator glass">
+        <div class="cli-gen-head">
+          <span class="eyebrow" data-cli-i18n="genEyebrow">دستور آماده</span>
+          <h3 data-cli-i18n="genTitle">دستور بررسی را کپی کنید</h3>
+          <p class="cli-gen-sub" data-cli-i18n="genSub">
+            میرور و پکیج را انتخاب کنید تا دستور بررسی نسخه ساخته شود.
+          </p>
+        </div>
+
+        <div id="cli-tech-groups" class="cli-tech-groups"></div>
+
+        <form id="cli-gen-form" autocomplete="off" onsubmit="return false">
+          <div class="cli-form-row">
+            <label for="cli-mirror-input" data-cli-i18n="mirrorUrl">آدرس میرور</label>
+            <div class="cli-mirror-row">
+              <input id="cli-mirror-input" type="url" spellcheck="false" dir="ltr"
+                     placeholder="https://registry.npmmirror.com" />
+              <button id="cli-copy-mirror" type="button" class="cli-btn-ghost" data-cli-i18n-title="copyHint" title="برای کپی کلیک کنید">⧉</button>
+            </div>
+          </div>
+
+          <div class="cli-form-row">
+            <span class="cli-label" data-cli-i18n="checkType">نوع بررسی</span>
+            <div class="cli-type-seg" role="group">
+              <button type="button" class="cli-type-chip active" data-type="version" data-cli-i18n="typeVersion">نسخه پکیج</button>
+              <button type="button" class="cli-type-chip" data-type="status" data-cli-i18n="typeStatus">وضعیت</button>
+              <button type="button" class="cli-type-chip" data-type="speed" data-cli-i18n="typeSpeed">سرعت</button>
+            </div>
+          </div>
+
+          <div class="cli-form-row" id="cli-fields-name" hidden>
+            <label for="cli-name-input" id="cli-name-label" data-cli-i18n="namePackage">پکیج</label>
+            <input id="cli-name-input" type="text" spellcheck="false" dir="ltr" placeholder="react" />
+            <label for="cli-version-input" id="cli-version-label" class="cli-sub-label" data-cli-i18n="versionPin">نسخه (اختیاری)</label>
+            <input id="cli-version-input" type="text" spellcheck="false" dir="ltr" placeholder="" />
+          </div>
+
+          <div class="cli-form-row cli-apt-fields" id="cli-fields-apt" hidden>
+            <div class="cli-apt-grid">
+              <div>
+                <label for="cli-release-select" data-cli-i18n="aptRelease">سوئیت</label>
+                <select id="cli-release-select"></select>
+              </div>
+              <div>
+                <label for="cli-component-select" data-cli-i18n="aptComponent">کامپوننت</label>
+                <select id="cli-component-select"></select>
+              </div>
+              <div>
+                <label for="cli-arch-select" data-cli-i18n="aptArch">معماری</label>
+                <select id="cli-arch-select"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="cli-form-row" id="cli-fields-speed" hidden>
+            <label for="cli-timeout-input" data-cli-i18n="timeoutLabel">مدت آزمون (ثانیه)</label>
+            <input id="cli-timeout-input" type="number" min="1" max="120" value="10" />
+          </div>
+
+          <div class="cli-hint">
+            <div class="cli-hint-head">
+              <span class="cli-hint-title" data-cli-i18n="tryOnNetwork">می‌خواهید امتحان کنید؟</span>
+              <button id="cli-copy-command" type="button" class="cli-btn-ghost" data-cli-i18n-title="copyHint" title="برای کپی کلیک کنید">⧉</button>
+            </div>
+            <code id="cli-command" class="cli-command" dir="ltr"></code>
+            <p class="cli-hint-note" data-cli-i18n="tryNote">
+              این دستور را روی شبکه خودتان اجرا کنید تا نتیجه واقعی همان‌جایی که هستید را ببینید.
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Download card -->
+      <div class="cli-download glass">
+        <div class="cli-download-head">
+          <div>
+            <h3 data-cli-i18n="downloadTitle">نصب ابزار خط فرمان میراوا</h3>
+            <p class="cli-download-sub" data-cli-i18n="downloadSub">
+              آخرین نسخه از GitHub Releases — همراه checksums.txt برای تأیید.
+            </p>
+          </div>
+          <a
+            class="cli-releases-btn"
+            href="https://github.com/MiravaOrg/mirava-cli/releases/latest"
+            target="_blank"
+            rel="noopener"
+            data-cli-i18n="allReleases"
+            >همه نسخه‌ها در GitHub ↗</a
+          >
+        </div>
+
+        <div class="cli-os-tabs" role="tablist" aria-label="Operating system">
+          <button class="cli-os-tab active" type="button" data-os="linux" data-cli-i18n="tabLinux">لینوکس</button>
+          <button class="cli-os-tab" type="button" data-os="macos" data-cli-i18n="tabMacos">macOS</button>
+          <button class="cli-os-tab" type="button" data-os="windows" data-cli-i18n="tabWindows">ویندوز</button>
+        </div>
+        <pre id="cli-install-code" class="cli-install-code" dir="ltr" title="Click to copy"></pre>
+        <p class="cli-verify-note" data-cli-i18n="verifyNote">
+          قبل از نصب، فایل را با checksums.txt (SHA-256) تأیید کنید.
+        </p>
+        <pre id="cli-xattr-code" class="cli-install-code" dir="ltr" hidden>xattr -d com.apple.quarantine /usr/local/bin/mirava</pre>
+      </div>
+
+      <div id="cliCopyToast" class="copy-toast glass"><span data-cli-i18n="copied">کپی شد.</span></div>
+    </section>
+
     <section class="section controls-section">
       <div class="category-tabs" aria-label="دسته‌بندی میرورها">
         <button
@@ -254,6 +372,8 @@
       </div>
       <div id="statusGrid" class="status-grid glass" hidden></div>
     </section>
+
+
 
     <!-- Support -->
     <section id="support" class="section support-section" dir="rtl">
@@ -385,6 +505,7 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="cli.js"></script>
     <script src="suggestion.js"></script>
   </body>
 </html>
